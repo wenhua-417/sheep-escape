@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>别堵我回家 · 2027 羊年放羊清屏</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- 顶部安全区 + 状态栏 -->
+    <header class="hud-top">
+      <div class="brand-row">
+        <div class="level-pill" id="levelTitle">第 1 关 · 迎春热身</div>
+        <div class="hud-actions">
+          <div class="coin-pill" id="coinDisplay">
+            <span class="coin-dot">福</span>
+            <span id="coinCount">0</span>
+          </div>
+          <button type="button" class="icon-btn" id="btnSound" aria-label="声音开关">🔊</button>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="hearts-bar" id="heartsBar" aria-label="剩余体力"></div>
+        <div class="remain-pill">剩余 <strong id="remainCount">0</strong> 只小羊</div>
+      </div>
+    </header>
+
+    <!-- 核心游戏画布 -->
+    <main class="stage-wrap">
+      <div class="tip-banner" id="tipBanner">单击前方无遮挡的小羊，放它冲出栅栏回家</div>
+      <div class="canvas-box" id="canvasBox">
+        <canvas id="gameCanvas"></canvas>
+      </div>
+    </main>
+
+    <!-- 底部操作栏（避让抖音底部昵称与右侧44pt手势区） -->
+    <footer class="hud-bottom">
+      <button type="button" class="tool-btn" id="btnHint">
+        <span class="tool-icon">💡</span>
+        <span class="tool-text">指路<small id="hintTag">免费</small></span>
+      </button>
+      <button type="button" class="tool-btn tool-btn-gold" id="btnFirecracker">
+        <span class="tool-icon">🧨</span>
+        <span class="tool-text">炮竹放羊<small>清障</small></span>
+      </button>
+      <button type="button" class="tool-btn" id="btnRestart">
+        <span class="tool-icon">↺</span>
+        <span class="tool-text">重开<small>本关</small></span>
+      </button>
+      <button type="button" class="tool-btn" id="btnPosterQuick">
+        <span class="tool-icon">🧧</span>
+        <span class="tool-text">晒战绩<small>3:4海报</small></span>
+      </button>
+    </footer>
+
+    <!-- 通关 / 失败弹窗 -->
+    <div class="modal-mask hidden" id="resultModal">
+      <div class="modal-card">
+        <div class="modal-badge" id="modalBadge">羊年大吉</div>
+        <h2 class="modal-title" id="modalTitle">牧场清空！</h2>
+        <p class="modal-sub" id="modalSub">用时 8.2 秒 · 丝滑连放 ×6</p>
+
+        <div class="modal-stats" id="modalStats">
+          <div class="stat-item">
+            <span class="stat-label">本关压岁钱</span>
+            <strong class="stat-val" id="statEarned">+120</strong>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">击败返乡人</span>
+            <strong class="stat-val" id="statBeat">93.6%</strong>
+          </div>
+        </div>
+
+        <div class="modal-btns">
+          <button type="button" class="primary-btn" id="btnModalPrimary">下一关</button>
+          <button type="button" class="gold-btn" id="btnModalReward">🧧 看视频领 3 倍压岁钱</button>
+          <button type="button" class="ghost-btn" id="btnModalPoster">🖼️ 生成 3:4 新春战绩海报</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3:4 战绩海报预览弹窗 -->
+    <div class="modal-mask hidden" id="posterModal">
+      <div class="modal-card poster-card">
+        <div class="poster-head">
+          <span>3:4 战绩海报（可保存发小红书/抖音）</span>
+          <button type="button" class="close-btn" id="btnClosePoster">✕</button>
+        </div>
+        <div class="poster-preview-wrap">
+          <img id="posterImg" alt="战绩海报">
+        </div>
+        <div class="modal-btns">
+          <button type="button" class="primary-btn" id="btnSavePoster">保存战绩图片</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 模拟激励视频层（对接平台SDK时由 PlatformAdapter 接管） -->
+    <div class="modal-mask hidden" id="adModal">
+      <div class="modal-card ad-card">
+        <div class="modal-badge">激励体验预览</div>
+        <h3 class="modal-title" id="adTitle">正在发放新春加成…</h3>
+        <p class="modal-sub" id="adSub">当前为本地体验模式，正式上架自动对接平台激励广告</p>
+        <div class="ad-progress-track">
+          <div class="ad-progress-fill" id="adProgressFill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="platform-adapter.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
